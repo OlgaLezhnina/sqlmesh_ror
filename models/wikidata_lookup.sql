@@ -8,12 +8,14 @@ MODEL (
   columns (
     ror text,
     wikidata text,
+    updated datetime,
   )
 );
 
 SELECT
   id as ror,
   external_id as wikidata,
-FROM ror.external_ids
+  u.updated as updated,
+FROM ror.external_ids, (select values::datetime as updated from ror.meta where keys = '"updated"') as u
 WHERE type = 'wikidata'
 ;
