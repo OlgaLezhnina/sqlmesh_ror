@@ -1,7 +1,10 @@
 MODEL (
   name ror.wikidata_lookup,
-  kind FULL,
-  grain id, -- TODO: check what value makes sense
+  kind INCREMENTAL_BY_UNIQUE_KEY (
+    unique_key ror
+  ),
+  grains (id, wikidata),
+  references (external_ids.id AS ror),
   columns (
     ror text,
     wikidata text,
