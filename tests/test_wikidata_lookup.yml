@@ -1,6 +1,14 @@
 test_extracting_lookup_table_for_wikidata_identifiers:
   model: ror.wikidata_lookup
   inputs:
+    ror.meta:
+      columns:
+        keys: text
+        values: text
+      rows: 
+        - keys: '"updated"'
+          values: '"2025-10-20T14:35:53.430092+00:00"'
+        
     ror.external_ids:
       columns:
         id: text
@@ -25,5 +33,9 @@ test_extracting_lookup_table_for_wikidata_identifiers:
       rows:
         - ror: https://ror.org/04aj4c181
           wikidata: ABCDE
+          wikidata_url: https://www.wikidata.org/wiki/ABCDE
+          updated: 2025-10-20T14:35:53.430092  
         - ror: https://ror.org/04aj4c181
           wikidata: VWXYZ
+          wikidata_url: https://www.wikidata.org/wiki/VWXYZ
+          updated: 2025-10-20T14:35:53.430092
