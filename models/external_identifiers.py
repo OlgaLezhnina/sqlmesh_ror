@@ -15,9 +15,9 @@ from sqlmesh import model
 def execute(context, **kwargs) -> pd.DataFrame:
     table = context.resolve_table("ror.json_raw")
     df = context.fetchdf(f"SELECT * FROM {table}")
-    results = {"id": [], 
+    results = {"id": [],
                "type": [],
-               "preferred": [], 
+               "preferred": [],
                "external_id": []}
 
     for json_dict in df["json"]:
@@ -25,8 +25,8 @@ def execute(context, **kwargs) -> pd.DataFrame:
             for value in external_id_dict["all"]:
                 results["id"].append(json_dict["id"])
                 results["type"].append(external_id_dict["type"])
-                bool_preferred = external_id_dict["preferred"] == value                
+                bool_preferred = external_id_dict["preferred"] == value
                 results["preferred"].append(bool_preferred)
-                results["external_id"].append(value)               
+                results["external_id"].append(value)
 
     return pd.DataFrame.from_dict(results)
