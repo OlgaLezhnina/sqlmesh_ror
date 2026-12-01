@@ -5,6 +5,7 @@ from sqlmesh import model
 @model(
     "ror.external_ids",
     depends_on=["ror.json_raw"],
+    audits=["external_identifiers_assert_all_ids_are_not_null"],
     columns={
         "id": "text",
         "type": "text",

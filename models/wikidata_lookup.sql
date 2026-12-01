@@ -1,5 +1,6 @@
 MODEL (
   name ror.wikidata_lookup,
+  audits (assert_wikidata_id_is_not_null),
   kind INCREMENTAL_BY_UNIQUE_KEY (
     unique_key ror
   ),
