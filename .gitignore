@@ -12,6 +12,9 @@ wheels/
 # VSC settings
 .vscode/
 
+# IntelliJ IDEA / PyCharm
+.idea/
+
 # Duckdb
 data/
 
