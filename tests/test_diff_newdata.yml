@@ -1,0 +1,27 @@
+test_obtaining_data_difference:
+  model: ror.diff_newdata
+  inputs:
+    ror.json_raw:
+      columns:
+        json: jsonb
+      rows:
+        - json: '{"id":"https://ror.org/04aj4c181"}' # TIB
+        - json: '{"id":"https://ror.org/0304hq317"}' # LUH
+        - json: '{"id":"https://ror.org/0000aa111"}' 
+    
+    ror.json_raw_new:
+      columns:
+        json: jsonb
+      rows:
+        - json: '{"id":"https://ror.org/04aj4c181"}' # TIB
+        - json: '{"id":"https://ror.org/0304hq317"}' # LUH
+        - json: '{"id":"https://ror.org/0000bb222"}'
+        - json: '{"id":"https://ror.org/0000bb333"}' 
+  outputs:
+    query:
+      columns:
+        json: jsonb
+      query: |
+        SELECT ('{"id":"https://ror.org/0000bb222"}'::jsonb) AS json
+        UNION ALL
+        SELECT ('{"id":"https://ror.org/0000bb333"}'::jsonb) AS json

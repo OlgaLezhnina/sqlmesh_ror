@@ -2,7 +2,7 @@ MODEL (
   name ror.diff_newdata,
   kind VIEW,
   columns (
-    json_diff TEXT,    
+    json JSONB,    
   )
 );
 
