@@ -1,0 +1,26 @@
+test_obtaining_data_difference:
+  model: ror.diff_csv
+  inputs:
+    ror.csv_raw:
+      columns:
+        id: TEXT
+      rows:
+        - id: https://ror.org/04aj4c181 # TIB
+        - id: https://ror.org/0304hq317 # LUH
+        - id: https://ror.org/0000aa111 
+    
+    ror.csv_raw_new:
+      columns:
+        id: TEXT
+      rows:
+        - id: https://ror.org/04aj4c181 # TIB
+        - id: https://ror.org/0304hq317 # LUH
+        - id: https://ror.org/0000bb222
+        - id: https://ror.org/0000bb333 
+  outputs:
+    #partial: true
+    query:
+      rows:
+        - id: https://ror.org/0000bb222
+        - id: https://ror.org/0000bb333
+      
